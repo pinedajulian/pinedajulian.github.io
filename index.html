@@ -1,83 +1,88 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f1ec">
-  <title>/home/j</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="prefetch" href="index.html">
-  <link rel="prefetch" href="about.html">
-  <link rel="prefetch" href="tech.html">
-  <link rel="prefetch" href="blog.html">
-  <link rel="preload" href="assets/ayana.jpg" as="image">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>julian ❀</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="site-shell">
-    <header class="topbar">
-      <span class="location">/home/j</span>
-      <time id="clock" aria-label="Current date and time"></time>
-    </header>
 
-<main class="home-layout page-layout">
-        <section class="identity" aria-labelledby="name">
-        <div class="identity-text">
-          <h1 id="name">julian</b></i></h1>
-          <p class="description">student</p>
-          <p class="motto">til the end sky</p>
+    <main class="container">
+
+        <nav>
+            <a href="/">home</a>
+            <a href="/about.html">about</a>
+            <a href="/socials.html">socials</a>
+            <a href="/blog.html">blog</a>
+            <a href="/gear.html">gear</a>
+            <a href="https://dots.fent.moe" target="_blank" rel="noopener noreferrer">dotfiles</a>
+        </nav>
+
+        <div class="photo">
+        <img id="main-photo" src="" alt="main photograph">
+            <!-- <div class="japanese-clock">
+                <div id="clock"></div>
+            </div> -->
         </div>
-        <!-- <div class="portrait-wrap">
-          <img class="profile-picture" src="assets/ayana.jpg" alt="Profile portrait">
-        </div> -->
-      </section>
 
-      <nav class="nav" aria-label="Main navigation">
-        <a href="/" aria-current="page"><span class="nav-number"></span><span>home</span><span class="nav-arrow"></span></a>
-        <a href="about.html"><span class="nav-number"></span><span>about</span><span class="nav-arrow"></span></a>
-        <a href="tech.html"><span class="nav-number"></span><span>tech</span><span class="nav-arrow"></span></a>
-        <a href="blog.html"><span class="nav-number"></span><span>blog</span><span class="nav-arrow"></span></a>
-      </nav>
-
-<div class="social-links" aria-label="Social links">
-  <a href="https://osu.ppy.sh/users/20577414"
-     target="_blank"
-     rel="noopener noreferrer">/osu</a>
-
-  <a href="https://www.instagram.com/julianshucks/"
-     target="_blank"
-     rel="noopener noreferrer">/instagram</a>
-
-  <a href="https://discord.com/users/724867763046449233"
-     target="_blank"
-     rel="noopener noreferrer">/discord</a>
-</div>
     </main>
 
-  </div>
+    <script>
+        // cycle through theme on refresh
+        const themes = [
+            {
+                image: "photos/ginko.jpg",
+                color: "#fbd83b"
+            },
+            {
+                image: "photos/landscape.jpg",
+                color: "#4b6845"
+            },
+            {
+                image: "photos/painting.jpg",
+                color: "#718087"
+            },
+            {
+                image: "photos/james.jpg",
+                color: "#87654f"
+            }
+        ];
 
-  <script>
-    function updateJapaneseClock() {
-      const now = new Date();
-      const options = { timeZone: "America/Los_Angeles" };
-      const parts = new Intl.DateTimeFormat("ja-JP-u-ca-gregory", {
-        ...options,
-        year: "numeric",
-        month: "numeric",
-        day: "numeric"
-      }).formatToParts(now);
-      const part = (type) => parts.find((item) => item.type === type)?.value ?? "";
-      const date = `${part("year")}年${part("month")}月${part("day")}日`;
-      const time = new Intl.DateTimeFormat("ja-JP", {
-        ...options,
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23"
-      }).format(now);
-      document.getElementById("clock").textContent = `${date} ${time}`;
-    }
+        let current = Number(localStorage.getItem("themeIndex") || 0);
 
-    updateJapaneseClock();
-    setInterval(updateJapaneseClock, 30000);
-  </script>
+        const selected = themes[current];
+
+        document.getElementById("main-photo").src = selected.image;
+        localStorage.setItem("highlightColor", selected.color);
+
+        document.documentElement.style.setProperty("--highlight-color", selected.color);
+
+        current = (current + 1) % themes.length;
+        localStorage.setItem("themeIndex", current);
+        
+        // japanese clock
+        function updateClock() {
+            const now = new Date();
+
+            const dateTime = new Intl.DateTimeFormat("ja-JP", {
+                timeZone: "America/Los_Angeles",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+            }).format(now);
+
+            document.getElementById("clock").textContent = dateTime;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
 </body>
 </html>

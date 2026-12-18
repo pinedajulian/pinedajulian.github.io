@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>socials ❀</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        const color = localStorage.getItem("highlightColor") || "#fbd83b";
+        document.documentElement.style.setProperty("--highlight-color", color);
+    </script>
+    <style>
+        .socials-content {
+            width: min(75vw, 600px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            white-space: nowrap;
+            
+        }
+
+        .socials-content a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 0 6px;
+            cursor: help;
+            font-size: 15px;
+        }
+
+        .socials-content a:hover {
+            background-color: var(--highlight-color, #fbd83b);
+            color: #000000;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <nav>
+            <a href="/">home</a>
+            <a href="/about.html">about</a>
+            <a href="/socials.html">socials</a>
+            <a href="/blog.html">blog</a>
+            <a href="/gear.html">gear</a>
+            <a href="https://dots.fent.moe" target="_blank" rel="noopener noreferrer">dotfiles</a>
+        </nav>
+
+        <div class="socials-content">
+            <a href="https://osu.ppy.sh/u/replica" target="_blank" rel="noopener noreferrer">osu profile</a>
+            <a href="https://instagram.com/julianshucks" target="_blank" rel="noopener noreferrer">instagram</a>
+            <a href="https://discord.com/users/724867763046449233" target="_blank" rel="noopener noreferrer">discord</a>
+            <a href="https://deskto.ps/u/neet" target="_blank" rel="noopener noreferrer">deskto.ps</a>
+        </div>
+    </main>
+</body>
+</html>
